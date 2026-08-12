@@ -1,0 +1,71 @@
+﻿{
+    "asz":  {
+                "icon":  "assets/asz/icon.png",
+                "shots":  [
+                              "assets/asz/01.jpg",
+                              "assets/asz/02.jpg",
+                              "assets/asz/03.jpg",
+                              "assets/asz/04.jpg",
+                              "assets/asz/05.jpg",
+                              "assets/asz/06.jpg",
+                              "assets/asz/07.jpg"
+                          ]
+            },
+    "mawed-business":  {
+                           "icon":  "assets/mawed-business/icon.png",
+                           "shots":  [
+                                         "assets/mawed-business/01.jpg",
+                                         "assets/mawed-business/02.jpg",
+                                         "assets/mawed-business/03.jpg",
+                                         "assets/mawed-business/04.jpg",
+                                         "assets/mawed-business/05.jpg"
+                                     ]
+                       },
+    "wateen-provider":  {
+                            "icon":  "assets/wateen-provider/icon.png",
+                            "shots":  [
+                                          "assets/wateen-provider/01.jpg",
+                                          "assets/wateen-provider/02.jpg",
+                                          "assets/wateen-provider/03.jpg"
+                                      ]
+                        },
+    "yaqdar":  {
+                   "icon":  "assets/yaqdar/icon.png",
+                   "shots":  [
+                                 "assets/yaqdar/01.jpg",
+                                 "assets/yaqdar/02.jpg",
+                                 "assets/yaqdar/03.jpg",
+                                 "assets/yaqdar/04.jpg",
+                                 "assets/yaqdar/05.jpg"
+                             ]
+               },
+    "foz":  {
+                "icon":  "assets/foz/icon.png",
+                "shots":  [
+                              "assets/foz/01.jpg",
+                              "assets/foz/02.jpg",
+                              "assets/foz/03.jpg",
+                              "assets/foz/04.jpg",
+                              "assets/foz/05.jpg",
+                              "assets/foz/06.jpg"
+                          ]
+            },
+    "avril":  {
+                  "icon":  "assets/avril/icon.png",
+                  "shots":  [
+                                "assets/avril/01.jpg",
+                                "assets/avril/02.jpg",
+                                "assets/avril/03.jpg",
+                                "assets/avril/04.jpg",
+                                "assets/avril/05.jpg"
+                            ]
+              },
+    "wateen-patient":  {
+                           "icon":  "assets/wateen-patient/icon.png",
+                           "shots":  [
+                                         "assets/wateen-patient/01.jpg",
+                                         "assets/wateen-patient/02.jpg",
+                                         "assets/wateen-patient/03.jpg"
+                                     ]
+                       }
+}

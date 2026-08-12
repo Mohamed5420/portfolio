@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Salama — Senior Flutter Developer</title>
+<meta name="description" content="Senior Flutter Developer with 4+ years shipping 10+ cross-platform apps across the MENA region.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#071120;
+    --surface:#0C1A2C;
+    --card:#102238;
+    --line:#1C3350;
+    --sky:#47C6FF;
+    --flutter:#1389FD;
+    --amber:#FFC24B;
+    --paper:#E9F1FB;
+    --muted:#8FA6BF;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--sky);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,17,32,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+  .logo span{color:var(--sky)}
+  .nav-links{display:flex;gap:28px;font-size:.9rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--paper)}
+  .nav-cta{
+    font-size:.85rem;font-weight:600;color:var(--ink);
+    background:var(--sky);padding:8px 16px;border-radius:99px;
+    transition:transform .15s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px)}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 80px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 400px at 85% 20%, rgba(19,137,253,.14), transparent 60%),
+      radial-gradient(500px 400px at 10% 90%, rgba(71,198,255,.08), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.phone-col{display:flex;justify-content:center}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--sky);
+    border:1px solid var(--line);border-radius:99px;padding:6px 14px;margin-bottom:22px;
+    background:rgba(71,198,255,.06);
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80}
+  h1{
+    font-family:'Sora',sans-serif;font-weight:800;
+    font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.08;letter-spacing:-.03em;
+    margin-bottom:18px;
+  }
+  h1 .accent{color:var(--sky)}
+  .hero p.lede{color:var(--muted);font-size:1.05rem;max-width:520px;margin-bottom:30px}
+  .hero p.lede strong{color:var(--paper);font-weight:600}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:600;font-size:.95rem;padding:13px 24px;border-radius:12px;
+    transition:transform .15s ease,box-shadow .15s ease;border:none;cursor:pointer;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--flutter),var(--sky));color:#fff;box-shadow:0 8px 24px rgba(19,137,253,.35)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--paper);background:transparent}
+  .btn-ghost:hover{border-color:var(--sky);color:var(--sky)}
+
+  /* ---------- Phone mockup (signature) ---------- */
+  .phone{
+    width:270px;height:552px;border-radius:40px;
+    background:linear-gradient(160deg,#16283F,#0B1626);
+    border:1px solid var(--line);
+    box-shadow:0 30px 60px rgba(0,0,0,.5), inset 0 0 0 8px #060E1A;
+    padding:16px;position:relative;
+  }
+  .phone .notch{
+    position:absolute;top:16px;left:50%;transform:translateX(-50%);
+    width:90px;height:22px;border-radius:12px;background:#060E1A;z-index:2;
+  }
+  .screen{
+    width:100%;height:100%;border-radius:26px;overflow:hidden;
+    background:var(--card);display:flex;flex-direction:column;position:relative;
+  }
+  .screen.reload::after{
+    content:"";position:absolute;inset:0;background:rgba(71,198,255,.25);
+    animation:flash .45s ease-out forwards;
+  }
+  @keyframes flash{from{opacity:1}to{opacity:0}}
+  .app-bar{padding:38px 18px 14px;display:flex;justify-content:space-between;align-items:flex-end}
+  .app-name{font-family:'Sora',sans-serif;font-weight:700;font-size:1.15rem}
+  .app-tag{
+    font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--sky);
+    border:1px solid var(--line);padding:3px 8px;border-radius:99px;
+  }
+  .app-body{flex:1;padding:6px 18px 18px;display:flex;flex-direction:column;gap:12px}
+  .app-desc{font-size:.8rem;color:var(--muted);line-height:1.55;min-height:78px}
+  .app-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .app-chips span{
+    font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--paper);
+    background:rgba(71,198,255,.1);border:1px solid var(--line);
+    padding:4px 8px;border-radius:6px;
+  }
+  .app-skeleton{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .sk{height:12px;border-radius:6px;background:linear-gradient(90deg,#17304C,#1D3C5E,#17304C);background-size:200% 100%;animation:shimmer 2.2s infinite linear}
+  .sk:nth-child(1){width:88%}.sk:nth-child(2){width:64%}.sk:nth-child(3){width:76%}
+  @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+  .reload-btn{
+    position:absolute;bottom:18px;right:18px;
+    width:48px;height:48px;border-radius:16px;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--flutter),var(--sky));color:#fff;
+    font-size:1.2rem;box-shadow:0 8px 20px rgba(19,137,253,.4);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .15s ease;
+  }
+  .reload-btn:hover{transform:scale(1.07)}
+  .phone-hint{
+    text-align:center;margin-top:16px;font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;color:var(--muted);
+  }
+  .phone-hint b{color:var(--amber);font-weight:500}
+  @media(prefers-reduced-motion:reduce){
+    .sk{animation:none}.screen.reload::after{animation:none;opacity:0}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Stats ---------- */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:28px 20px;text-align:center;border-inline-start:1px solid var(--line)}
+  .stat:first-child{border-inline-start:none}
+  .stat b{font-family:'Sora',sans-serif;font-size:1.7rem;font-weight:800;color:var(--sky);display:block}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  @media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-inline-start:none}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:none}}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0}
+  .sec-head{margin-bottom:44px;max-width:640px}
+  h2{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.02em}
+  .sec-head p{color:var(--muted);margin-top:12px}
+
+  /* ---------- Projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:960px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.proj-grid{grid-template-columns:1fr}}
+  .proj{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;gap:12px;
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .proj:hover{transform:translateY(-4px);border-color:var(--sky)}
+  .proj-top{display:flex;justify-content:space-between;align-items:center}
+  .proj h3{font-family:'Sora',sans-serif;font-size:1.08rem;font-weight:700}
+  .proj .plat{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--amber)}
+  .proj p{font-size:.88rem;color:var(--muted);flex:1}
+  .proj .where{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--sky)}
+
+  /* ---------- Experience ---------- */
+  #experience{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .timeline{position:relative;padding-inline-start:32px}
+  .timeline::before{content:"";position:absolute;inset-inline-start:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .job{position:relative;padding-bottom:40px}
+  .job:last-child{padding-bottom:0}
+  .job::before{
+    content:"";position:absolute;inset-inline-start:-30px;top:6px;
+    width:14px;height:14px;border-radius:50%;
+    background:var(--ink);border:3px solid var(--sky);
+  }
+  .job .period{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--amber)}
+  .job h3{font-family:'Sora',sans-serif;font-size:1.15rem;font-weight:700;margin:6px 0 2px}
+  .job .co{color:var(--sky);font-weight:600;font-size:.92rem;margin-bottom:10px}
+  .job p{color:var(--muted);font-size:.92rem;max-width:680px}
+
+  /* ---------- Skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:760px){.skill-groups{grid-template-columns:1fr}}
+  .sg{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .sg h3{font-family:'Sora',sans-serif;font-size:.98rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .sg h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sky);transform:rotate(45deg)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{
+    font-size:.8rem;color:var(--paper);background:rgba(71,198,255,.07);
+    border:1px solid var(--line);padding:6px 12px;border-radius:8px;
+  }
+
+  /* ---------- Contact ---------- */
+  #contact{text-align:center}
+  #contact .sec-head{margin-inline:auto}
+  .contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .contact-meta{margin-top:36px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted)}
+  .contact-meta a:hover{color:var(--sky)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-size:.8rem;color:var(--muted)}
+  footer .mono{color:var(--sky)}
+
+  /* ---------- Store links & Gallery ---------- */
+  .store-link{color:var(--amber);text-decoration:none;border-bottom:1px dashed rgba(255,194,75,.4);transition:color .15s}
+  .store-link:hover{color:var(--sky);border-bottom-color:var(--sky)}
+  .proj{position:relative;overflow:hidden}
+  .gallery-btn{
+    position:absolute;inset-inline-end:14px;bottom:14px;
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:500;
+    color:var(--ink);background:var(--sky);border:none;cursor:pointer;
+    padding:7px 14px;border-radius:99px;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .2s ease,transform .2s ease;
+  }
+  .proj:hover .gallery-btn,.proj:focus-within .gallery-btn{opacity:1;transform:translateY(0)}
+  @media(hover:none){.gallery-btn{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.gallery-btn{opacity:1;transform:none;transition:none}}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;display:none;
+    background:rgba(4,10,20,.92);backdrop-filter:blur(8px);
+    flex-direction:column;
+  }
+  .lightbox.open{display:flex}
+  .lb-head{
+    display:flex;align-items:center;gap:16px;
+    padding:20px 28px;border-bottom:1px solid var(--line);
+  }
+  .lb-icon{width:56px;height:56px;border-radius:14px;background:var(--card);object-fit:cover;border:1px solid var(--line)}
+  .lb-title{font-family:'Sora',sans-serif;font-weight:700;font-size:1.15rem}
+  .lb-sub{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted)}
+  .lb-close{
+    margin-inline-start:auto;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:transparent;color:var(--paper);
+    font-size:1.1rem;cursor:pointer;transition:border-color .15s,color .15s;
+  }
+  .lb-close:hover{border-color:var(--sky);color:var(--sky)}
+  .lb-body{
+    flex:1;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;
+    padding:28px;align-items:center;scroll-snap-type:x mandatory;
+  }
+  .lb-body img{
+    height:min(72vh,640px);border-radius:20px;border:1px solid var(--line);
+    scroll-snap-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5);
+    background:var(--card);
+  }
+  .lb-status{
+    margin:auto;text-align:center;color:var(--muted);font-size:.95rem;
+    display:flex;flex-direction:column;gap:14px;align-items:center;
+  }
+  .lb-status a{color:var(--sky);text-decoration:underline}
+  .spinner{
+    width:36px;height:36px;border-radius:50%;
+    border:3px solid var(--line);border-top-color:var(--sky);
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">mohamed<span>.</span>salama</a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="mailto:mohamedsalama5420@gmail.com">Hire me</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> available for new opportunities</span>
+      <h1>I build Flutter apps<br>people actually <span class="accent">ship</span>.</h1>
+      <p class="lede">Senior Flutter Developer with <strong>4+ years</strong> of experience delivering <strong>10+ cross-platform apps</strong> across the MENA region — e-commerce, healthcare, on-demand services, and fintech. I own the full lifecycle: architecture, API integration, and Play Store / App Store release.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">See my work →</a>
+        <a class="btn btn-ghost" href="Mohamed_Salama_CV.pdf" target="_blank" rel="noopener">📄 View CV</a>
+        <a class="btn btn-ghost" href="Mohamed_Salama_CV.pdf" download="Mohamed_Salama_CV.pdf">⬇ Download CV</a>
+      </div>
+    </div>
+    <div class="phone-col">
+      <div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen" id="screen">
+            <div class="app-bar">
+              <div class="app-name" id="appName">Yaqdar</div>
+              <div class="app-tag" id="appPlat">Android · iOS</div>
+            </div>
+            <div class="app-body">
+              <div class="app-desc" id="appDesc"></div>
+              <div class="app-chips" id="appChips"></div>
+              <div class="app-skeleton"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+            </div>
+            <button class="reload-btn" id="reload" aria-label="Show next project">⚡</button>
+          </div>
+        </div>
+        <div class="phone-hint">tap <b>⚡ hot reload</b> to browse projects</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>4+</b><span>years of experience</span></div>
+    <div class="stat"><b>10+</b><span>apps shipped to stores</span></div>
+    <div class="stat"><b>3</b><span>MENA markets served</span></div>
+    <div class="stat"><b>2</b><span>languages, full RTL support</span></div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Apps that made it to the store</h2>
+      <p>Real products, real users — built with Flutter for clients across Kuwait, Saudi Arabia, and Egypt.</p>
+    </div>
+    <div class="proj-grid">
+      <article class="proj" data-app="Yaqdar" data-ios="6759450486" data-android="https://play.google.com/store/apps/details?id=com.app.yaqdr">
+        <div class="proj-top"><h3>Yaqdar</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.app.yaqdr" target="_blank" rel="noopener">Android</a> · <a class="store-link" href="https://apps.apple.com/us/app/yaqdar/id6759450486" target="_blank" rel="noopener">iOS</a></span></div>
+        <p>On-demand delivery app matching customers with the nearest available driver, with real-time order tracking.</p>
+        <span class="where">Kuwait — Live tracking · Socket.IO</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+      <article class="proj" data-app="Avril" data-ios="6758728344" data-android="https://play.google.com/store/apps/details?id=com.client.avril.sa">
+        <div class="proj-top"><h3>Avril</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.client.avril.sa" target="_blank" rel="noopener">Android</a> · <a class="store-link" href="https://apps.apple.com/eg/app/avril-%D8%A7%D9%81%D8%B1%D9%8A%D9%84/id6758728344" target="_blank" rel="noopener">iOS</a></span></div>
+        <p>Beauty & wellness booking platform for discovering and tracking appointments with accredited providers.</p>
+        <span class="where">KSA — Booking · Payments</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+      <article class="proj" data-app="FOZ" data-ios="1666211271" data-android="https://play.google.com/store/apps/details?id=com.foz.app">
+        <div class="proj-top"><h3>FOZ</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.foz.app" target="_blank" rel="noopener">Android</a> · <a class="store-link" href="https://apps.apple.com/eg/app/foz/id1666211271" target="_blank" rel="noopener">iOS</a></span></div>
+        <p>E-commerce app offering daily deals, exclusive coupons, and a wide range of shopping services.</p>
+        <span class="where">E-commerce — Led end-to-end</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+      <article class="proj" data-app="Mawed for Business" data-ios="6751607856" data-android="https://play.google.com/store/apps/details?id=com.app.appMawedStaff">
+        <div class="proj-top"><h3>Mawed for Business</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.app.appMawedStaff" target="_blank" rel="noopener">Android</a> · <a class="store-link" href="https://apps.apple.com/us/app/mawed-staff/id6751607856" target="_blank" rel="noopener">iOS</a></span></div>
+        <p>All-in-one platform for service providers to manage appointments, teams, and client activity with real-time insights.</p>
+        <span class="where">SaaS — Real-time dashboards</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+      <article class="proj" data-app="Wateen Al-Hayat Patient" data-ios="6443813159" data-android="https://play.google.com/store/apps/details?id=com.app.swift_care">
+        <div class="proj-top"><h3>Wateen Al-Hayat Patient</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.app.swift_care" target="_blank" rel="noopener">Android</a> · <a class="store-link" href="https://apps.apple.com/eg/app/wateen-al-hayat-patient/id6443813159" target="_blank" rel="noopener">iOS</a></span></div>
+        <p>Home healthcare app for booking trusted at-home medical and care services with transparent pricing and secure payments.</p>
+        <span class="where">Healthcare — Patient app</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+      <article class="proj" data-app="Wateen Al-Hayat Provider" data-ios="1608326829" data-android="https://play.google.com/store/apps/details?id=com.app.swift_care_provider">
+        <div class="proj-top"><h3>Wateen Al-Hayat Provider</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.app.swift_care_provider" target="_blank" rel="noopener">Android</a> · <a class="store-link" href="https://apps.apple.com/eg/app/wateen-al-hayat-provider/id1608326829" target="_blank" rel="noopener">iOS</a></span></div>
+        <p>Provider-side app connecting healthcare practitioners and institutions with patients for at-home services.</p>
+        <span class="where">Healthcare — Provider app</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+      <article class="proj" data-app="Houf Elmanazel" data-android="https://play.google.com/store/apps/details?id=com.arkan.houfelmanazel">
+        <div class="proj-top"><h3>Houf Elmanazel</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.arkan.houfelmanazel" target="_blank" rel="noopener">Android</a></span></div>
+        <p>Location-based app connecting customers with certified plumbing and electrical technicians, with live tracking and secure payments.</p>
+        <span class="where">KSA — Google Maps · Payments</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+      <article class="proj" data-app="ASZ" data-ios="1590370846" data-android="https://play.google.com/store/apps/details?id=com.unicode.ASZ">
+        <div class="proj-top"><h3>ASZ</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.unicode.ASZ" target="_blank" rel="noopener">Android</a> · <a class="store-link" href="https://apps.apple.com/us/app/asz/id1590370846" target="_blank" rel="noopener">iOS</a></span></div>
+        <p>Health & fitness app delivering personalized workout plans with a library of 200+ exercises.</p>
+        <span class="where">Fitness — Personalization</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+      <article class="proj" data-app="Hadramout-Hamza">
+        <div class="proj-top"><h3>Hadramout-Hamza</h3><span class="plat"><a class="store-link" href="https://hadramout-hamza.com/" target="_blank" rel="noopener">Website</a></span></div>
+        <p>Food ordering platform for fast delivery and pickup, built with Flutter Web.</p>
+        <span class="where">Food delivery — Flutter Web</span>
+      </article>
+      <article class="proj" data-app="Dr Omar" data-android="https://play.google.com/store/apps/details?id=com.okamel.doctoromar">
+        <div class="proj-top"><h3>Dr Omar</h3><span class="plat"><a class="store-link" href="https://play.google.com/store/apps/details?id=com.okamel.doctoromar" target="_blank" rel="noopener">Android</a></span></div>
+        <p>Religious & educational app built around a curated library of Islamic reference books.</p>
+        <span class="where">Education — Offline reading</span>
+        <button class="gallery-btn" type="button">🖼 Gallery</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="job">
+        <span class="period">2026 — Present</span>
+        <h3>Senior Flutter Developer</h3>
+        <div class="co">49HUB</div>
+        <p>Leading development of cross-platform Flutter apps, owning features from technical design through store release. Driving code quality through reviews, clean architecture standards, and mentoring junior developers.</p>
+      </div>
+      <div class="job">
+        <span class="period">2025 — 2026</span>
+        <h3>Mid-Senior Flutter Developer</h3>
+        <div class="co">Foz Company</div>
+        <p>Led mobile development of the FOZ e-commerce platform end-to-end. Improved performance through widget-tree optimization, lazy loading, and API caching. Mentored junior devs and enforced Git workflow standards.</p>
+      </div>
+      <div class="job">
+        <span class="period">2024 — 2025</span>
+        <h3>Flutter Developer</h3>
+        <div class="co">Accoura Group</div>
+        <p>Built and delivered multiple client apps (booking, on-demand, delivery) for the Saudi and Gulf markets — payment gateways, live Google Maps tracking, push notifications, and full Arabic/English localization.</p>
+      </div>
+      <div class="job">
+        <span class="period">2023 — 2024</span>
+        <h3>Flutter Developer</h3>
+        <div class="co">T-Square Company</div>
+        <p>Developed cross-platform apps in healthcare, education, and food delivery using BLoC and REST API integration, collaborating closely with designers and backend teams.</p>
+      </div>
+      <div class="job">
+        <span class="period">2022 — 2023</span>
+        <h3>Flutter Developer Trainee</h3>
+        <div class="co">Fourth Pyramid Company</div>
+        <p>Hands-on production experience in Flutter fundamentals, state management, and version control.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What I work with</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="sg"><h3>Core & Architecture</h3><div class="chips"><span>Dart</span><span>Flutter</span><span>BLoC</span><span>Cubit</span><span>Provider</span><span>Clean Architecture</span><span>MVVM</span><span>get_it</span><span>SOLID</span></div></div>
+      <div class="sg"><h3>APIs & Real-Time</h3><div class="chips"><span>REST APIs</span><span>Dio</span><span>WebSockets</span><span>Socket.IO</span><span>Postman</span><span>Google Maps</span><span>Payment Gateways</span><span>Tamara</span></div></div>
+      <div class="sg"><h3>Firebase & Storage</h3><div class="chips"><span>FCM</span><span>Auth</span><span>Firestore</span><span>Crashlytics</span><span>Remote Config</span><span>SQLite</span><span>Hive</span><span>Secure Storage</span></div></div>
+      <div class="sg"><h3>Quality & Delivery</h3><div class="chips"><span>Unit & Widget Testing</span><span>DevTools Profiling</span><span>Multi-flavor Builds</span><span>Play Store / App Store</span><span>Git / GitLab</span><span>Agile · Jira</span><span>RTL Localization</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Let's build something together</h2>
+      <p>Open to senior Flutter roles and freelance projects — remote or across the MENA region.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:mohamedsalama5420@gmail.com">✉ Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mohamed-salama-252545253" target="_blank" rel="noopener">in LinkedIn</a>
+      <a class="btn btn-ghost" href="https://wa.me/201143035368" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="Mohamed_Salama_CV.pdf" download="Mohamed_Salama_CV.pdf">⬇ Download CV</a>
+    </div>
+    <div class="contact-meta">
+      <a href="tel:+201030104367">+20 103 010 4367</a>
+      <a href="https://github.com/Mohamed542001" target="_blank" rel="noopener">github.com/Mohamed542001</a>
+      <a href="https://www.linkedin.com/in/mohamed-salama-252545253" target="_blank" rel="noopener">linkedin.com/in/mohamed-salama</a>
+      <span>Damietta, Egypt</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Mohamed Salama — built with <span class="mono">Flutter</span> energy &amp; plain HTML</div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="App gallery">
+  <div class="lb-head">
+    <img class="lb-icon" id="lbIcon" alt="" src="">
+    <div>
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-sub">screenshots loaded live from the App Store</div>
+    </div>
+    <button class="lb-close" id="lbClose" aria-label="Close gallery">✕</button>
+  </div>
+  <div class="lb-body" id="lbBody"></div>
+</div>
+
+<script>
+  const projects=[
+    {name:"Yaqdar",plat:"Android · iOS",desc:"On-demand delivery matching customers with the nearest driver — real-time order tracking in Kuwait.",chips:["Socket.IO","Maps","FCM"]},
+    {name:"Avril",plat:"Android · iOS",desc:"Beauty & wellness booking with accredited providers across KSA.",chips:["Booking","Payments","RTL"]},
+    {name:"FOZ",plat:"Android · iOS",desc:"E-commerce with daily deals & coupons — led releases end-to-end.",chips:["E-commerce","Caching","CI"]},
+    {name:"Wateen Al-Hayat",plat:"Android · iOS",desc:"Two-sided home healthcare platform — patient & provider apps.",chips:["Healthcare","Secure Pay","2 apps"]},
+    {name:"Mawed Business",plat:"Android · iOS",desc:"Appointments, teams & client activity for service providers, with real-time insights.",chips:["SaaS","Real-time","Charts"]},
+    {name:"Houf Elmanazel",plat:"Android",desc:"Certified technicians on demand with live tracking & secure payments (KSA).",chips:["Maps","Tracking","Payments"]}
+  ];
+  let i=0;
+  const screen=document.getElementById("screen");
+  const render=p=>{
+    document.getElementById("appName").textContent=p.name;
+    document.getElementById("appPlat").textContent=p.plat;
+    document.getElementById("appDesc").textContent=p.desc;
+    document.getElementById("appChips").innerHTML=p.chips.map(c=>`<span>${c}</span>`).join("");
+  };
+  render(projects[0]);
+  const next=()=>{
+    i=(i+1)%projects.length;
+    render(projects[i]);
+    screen.classList.remove("reload");
+    void screen.offsetWidth;
+    screen.classList.add("reload");
+  };
+  document.getElementById("reload").addEventListener("click",next);
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduced) setInterval(next,6000);
+
+  /* ---------- Gallery lightbox ---------- */
+  const lb=document.getElementById("lightbox");
+  const lbBody=document.getElementById("lbBody");
+  const lbTitle=document.getElementById("lbTitle");
+  const lbIcon=document.getElementById("lbIcon");
+  const cache={};
+  const countries=["eg","us","sa","kw",""];
+
+  async function lookupApp(id){
+    if(cache[id]) return cache[id];
+    for(const c of countries){
+      try{
+        const url=`https://itunes.apple.com/lookup?id=${id}${c?`&country=${c}`:""}`;
+        const res=await fetch(url);
+        const data=await res.json();
+        if(data.resultCount>0){cache[id]=data.results[0];return data.results[0];}
+      }catch(e){/* try next country */}
+    }
+    return null;
+  }
+
+  function openLightbox(){lb.classList.add("open");document.body.style.overflow="hidden"}
+  function closeLightbox(){lb.classList.remove("open");document.body.style.overflow=""}
+  document.getElementById("lbClose").addEventListener("click",closeLightbox);
+  lb.addEventListener("click",e=>{if(e.target===lb||e.target===lbBody&&e.offsetX)return});
+  lb.addEventListener("click",e=>{if(e.target===lb)closeLightbox()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox()});
+
+  document.querySelectorAll(".proj .gallery-btn").forEach(btn=>{
+    btn.addEventListener("click",async()=>{
+      const card=btn.closest(".proj");
+      const name=card.dataset.app;
+      const iosId=card.dataset.ios;
+      const androidUrl=card.dataset.android;
+      lbTitle.textContent=name;
+      lbIcon.src="";lbIcon.style.visibility="hidden";
+      lbBody.innerHTML=`<div class="lb-status"><div class="spinner"></div><div>Loading screenshots…</div></div>`;
+      openLightbox();
+
+      if(!iosId){
+        lbBody.innerHTML=`<div class="lb-status"><div>Screenshots for this app live on Google Play.</div><a href="${androidUrl}" target="_blank" rel="noopener">Open ${name} on Google Play →</a></div>`;
+        return;
+      }
+      const app=await lookupApp(iosId);
+      if(!app){
+        lbBody.innerHTML=`<div class="lb-status"><div>Couldn't load screenshots right now.</div><a href="https://apps.apple.com/app/id${iosId}" target="_blank" rel="noopener">Open ${name} on the App Store →</a></div>`;
+        return;
+      }
+      if(app.artworkUrl512){lbIcon.src=app.artworkUrl512;lbIcon.style.visibility="visible"}
+      const shots=(app.screenshotUrls&&app.screenshotUrls.length?app.screenshotUrls:app.ipadScreenshotUrls)||[];
+      if(!shots.length){
+        lbBody.innerHTML=`<div class="lb-status"><div>No screenshots published yet.</div><a href="${app.trackViewUrl}" target="_blank" rel="noopener">Open ${name} on the App Store →</a></div>`;
+        return;
+      }
+      lbBody.innerHTML=shots.map(s=>`<img src="${s}" alt="${name} screenshot" loading="lazy">`).join("");
+    });
+  });
+</script>
+</body>
+</html>
